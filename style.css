@@ -1,1 +1,393 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f3e8ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  background: #faf5ff;
+  width: 100%;
+  max-width: 680px;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 30px rgba(107, 33, 168, 0.12);
+  text-align: center;
+  border: 2px solid #e9d5ff;
+}
+
+h2, h3, h4 {
+  margin-bottom: 16px;
+  color: #3b0764;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.box-group {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.role-box {
+  flex: 1;
+  min-width: 220px;
+  min-height: 220px;
+  padding: 25px 20px;
+  border: 2px solid #d8b4fe;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f5ebff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.role-box:hover {
+  border-color: #16a34a;
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(22, 163, 74, 0.2);
+  background-color: #ede9fe;
+}
+
+.box-icon {
+  width: 135px;
+  height: 135px;
+  transition: transform 0.3s ease;
+}
+
+.box-icon polygon {
+  fill: #15803d;
+  transition: fill 0.3s ease;
+}
+
+.box-icon .tape-cut {
+  fill: #f5ebff;
+  transition: fill 0.3s ease;
+}
+
+.role-box:hover .box-icon polygon {
+  fill: #16a34a;
+}
+
+.role-box:hover .box-icon .tape-cut {
+  fill: #ede9fe;
+}
+
+.blue-text {
+  color: #0056d2;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 12px;
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.choice-box {
+  flex: 1;
+  min-width: 200px;
+  padding: 30px 20px;
+  border: 2px solid #d8b4fe;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #f5ebff;
+}
+
+.choice-box:hover {
+  border-color: #16a34a;
+  transform: translateY(-4px);
+  box-shadow: 0 6px 15px rgba(22, 163, 74, 0.15);
+}
+
+.red-question {
+  color: #dc2626;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.btn-group {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+button {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.yes-btn {
+  background-color: #16a34a;
+  color: white;
+}
+
+.yes-btn:hover {
+  background-color: #15803d;
+}
+
+.no-btn {
+  background-color: #ef4444;
+  color: white;
+}
+
+.no-btn:hover {
+  background-color: #dc2626;
+}
+
+.primary-btn {
+  background-color: #16a34a;
+  color: white;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.primary-btn:hover {
+  background-color: #15803d;
+}
+
+.enter-room-btn {
+  background-color: #16a34a;
+  color: white;
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.enter-room-btn:hover {
+  background-color: #15803d;
+}
+
+.delete-room-btn {
+  background-color: #ef4444;
+  color: white;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.delete-room-btn:hover {
+  background-color: #dc2626;
+}
+
+.back-btn {
+  background: transparent;
+  color: #6b21a8;
+  margin-top: 25px;
+  font-size: 14px;
+  text-decoration: underline;
+}
+
+.form-box {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  gap: 10px;
+}
+
+.filter-box {
+  margin-bottom: 18px;
+}
+
+.form-box label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3b0764;
+  margin-top: 5px;
+}
+
+.form-box input,
+.form-box textarea,
+.form-box select {
+  padding: 12px;
+  border: 1.5px solid #d8b4fe;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  background-color: #ffffff;
+  resize: vertical;
+}
+
+.form-box input:focus,
+.form-box textarea:focus,
+.form-box select:focus {
+  border-color: #16a34a;
+}
+
+#created-classes-section,
+#my-enrollments-box {
+  margin-top: 20px;
+  margin-bottom: 20px;
+  text-align: left;
+  border-top: 1px solid #e9d5ff;
+  padding-top: 15px;
+}
+#teacher-class-list,
+#my-enrollments-list {
+  list-style: none;
+  margin-top: 10px;
+}
+
+.teacher-class-item {
+  background: #dcfce7;
+  border-left: 4px solid #16a34a;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #14532d;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.course-card {
+  border: 1px solid #d8b4fe;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  text-align: left;
+  background: #f5ebff;
+}
+
+.course-card h4 {
+  color: #3b0764;
+  margin-bottom: 5px;
+}
+
+.course-card p {
+  font-size: 13px;
+  color: #581c87;
+  margin-bottom: 10px;
+}
+
+.room-header {
+  background: #f3e8ff;
+  border: 1px solid #d8b4fe;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.room-header p {
+  color: #581c87;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.room-post-box {
+  background: #f5ebff;
+  border: 1px solid #d8b4fe;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+#room-feed-section {
+  margin-top: 25px;
+  text-align: left;
+  border-top: 1px solid #e9d5ff;
+  padding-top: 15px;
+}
+
+.feed-item {
+  background: #ffffff;
+  border: 1px solid #e9d5ff;
+  border-left: 4px solid #16a34a;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.feed-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.feed-title {
+  color: #3b0764;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.delete-post-btn {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.delete-post-btn:hover {
+  background-color: #fecaca;
+}
+
+.feed-text {
+  color: #1e293b;
+  font-size: 15px;
+  margin-bottom: 10px;
+  white-space: pre-line;
+}
+
+.feed-image {
+  max-width: 100%;
+  max-height: 260px;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.feed-file-link {
+  display: inline-block;
+  background: #dcfce7;
+  color: #14532d;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.feed-file-link:hover {
+  background: #bbf7d0;
+}
 
