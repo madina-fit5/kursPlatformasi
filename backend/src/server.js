@@ -14,6 +14,43 @@ app.get("/api/health",(req,res) => {
         message:"Server ishlayapti"
     });
 });
+app.get("/api/courses", (req,res) => {
+    res.json({
+        success:true,
+        courses:[
+            {
+                id: 1,
+                name: "Frontend dasturlash",
+                description: "HTML,CSS va JavaScript",
+                duration: "3 oy"
+            },
+            {
+                id: 2,
+                name: "Backend dasturlash",
+                description: "Node.js va Express",
+                duration: "4 oy"
+            },
+            {
+                id: 3,
+                name: "Python dasturlash",
+                description: "Python asoslari",
+                duration: "3 oy"
+            }
+
+        ]
+    });
+});
+app.post("/api/enroll",(req,res) => {
+    const { studentNme,courseId } = req.body;
+
+    res.json ({
+        success: true,
+        message: `${studentName} kursga muvaffaqiyatli yozildi`,
+        courseId: courseId
+    });
+});
+
+
 const PORT = process.env.PORT ||5000;
 app.listen(PORT,() => {
     console.log(`Server ${PORT}-portda ishlayapti`);
