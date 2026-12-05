@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Ta'lim Platformasi</title>
+  <link rel="stylesheet" type="text/css" href="./style.css">
+</head>
+<body>
+  <div class="container">
+    <div id="step-role" class="step active">
+      <h2>Platformaga xush kelibsiz!</h2>
+      <div class="box-group">
+        <div class="role-box" id="box-student">
+          <svg class="box-icon closed-svg" viewBox="0 0 200 200">
+            <polygon points="100,20 175,55 100,90 25,55" />
+            <polygon points="25,62 96,95 96,175 25,140" />
+            <polygon points="175,62 104,95 104,175 175,140" />
+            <polygon class="tape-cut" points="65,36 82,28 157,63 140,71" />
+            <polygon class="tape-cut" points="60,78 78,86 78,112 72,108 66,110 60,104" />
+          </svg>
+          <svg class="box-icon open-svg hidden" viewBox="0 0 200 200">
+            <polygon points="100,52 148,74 100,96 52,74" />
+            <polygon points="96,48 48,70 25,52 73,30" />
+            <polygon points="104,48 152,70 175,52 127,30" />
+            <polygon points="48,78 96,100 72,122 24,100" />
+            <polygon points="152,78 104,100 128,122 176,100" />
+            <polygon points="48,115 73,127 96,105 96,172 48,148" />
+            <polygon points="152,115 127,127 104,105 104,172 152,148" />
+          </svg>
+          <p class="blue-text hidden">O'quvchi bo'lib kirasizmi?</p>
+        </div>
+
+        <div class="role-box" id="box-teacher">
+          <svg class="box-icon closed-svg" viewBox="0 0 200 200">
+            <polygon points="100,20 175,55 100,90 25,55" />
+            <polygon points="25,62 96,95 96,175 25,140" />
+            <polygon points="175,62 104,95 104,175 175,140" />
+            <polygon class="tape-cut" points="65,36 82,28 157,63 140,71" />
+            <polygon class="tape-cut" points="60,78 78,86 78,112 72,108 66,110 60,104" />
+          </svg>
+          <svg class="box-icon open-svg hidden" viewBox="0 0 200 200">
+            <polygon points="100,52 148,74 100,96 52,74" />
+            <polygon points="96,48 48,70 25,52 73,30" />
+            <polygon points="104,48 152,70 175,52 127,30" />
+            <polygon points="48,78 96,100 72,122 24,100" />
+            <polygon points="152,78 104,100 128,122 176,100" />
+            <polygon points="48,115 73,127 96,105 96,172 48,148" />
+            <polygon points="152,115 127,127 104,105 104,172 152,148" />
+          </svg>
+          <p class="blue-text hidden">O'qituvchi bo'lib kirasizmi?</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="teacher-ask" class="step hidden">
+      <p class="red-question">Course yaratasizmi?</p>
+      <div class="btn-group">
+        <button type="button" class="yes-btn" id="teacher-yes">Ha</button>
+        <button type="button" class="no-btn" id="teacher-no">Yo'q</button>
+      </div>
+      <button type="button" class="back-btn" id="back-teacher-ask">← Bosh sahifaga</button>
+    </div>
+
+    <div id="teacher-login" class="step hidden">
+      <h3>O'qituvchi / Admin kirish</h3>
+      <div class="form-box" data-submit-btn="btn-teacher-login">
+        <label for="t-email">Email manzilingiz:</label>
+        <input type="email" id="t-email" placeholder="example@gmail.com">
+
+        <label for="t-name">Ism va sharifingiz:</label>
+        <input type="text" id="t-name" placeholder="Ali Valiyev">
+
+        <button type="button" class="primary-btn" id="btn-teacher-login">Davom etish</button>
+      </div>
+      <button type="button" class="back-btn" id="back-teacher-login">← Bosh sahifaga</button>
+    </div>
+
+    <div id="teacher-create-class" class="step hidden">
+      <h3>Admin / O'qituvchi paneli — Sinf va Kurs yaratish</h3>
+      <div class="form-box" data-submit-btn="btn-create-class">
+        <label for="class-name">Sinf / Kurs nomi:</label>
+        <input type="text" id="class-name" placeholder="Masalan: Web Dasturlash 101">
+[02.12.2026 19:31] Gamer parrot: <label for="class-who">Kimlar qo'shilishi mumkin?</label>
+        <input type="text" id="class-who" placeholder="Masalan: 1-2 kurs talabalari">
+
+        <label for="class-limit">Necha kishi qo'shilishi mumkin?</label>
+        <input type="number" id="class-limit" placeholder="Masalan: 30">
+
+        <label for="class-id">Sinf ID sini kiriting:</label>
+        <input type="text" id="class-id" placeholder="Masalan: WEB2026">
+
+        <button type="button" class="primary-btn" id="btn-create-class">Sinfni saqlash</button>
+      </div>
+
+      <div id="created-classes-section">
+        <h4>Yaratilgan sinflar va kurslar:</h4>
+        <ul id="teacher-class-list"></ul>
+      </div>
+
+      <button type="button" class="back-btn" id="back-teacher-class">← Bosh sahifaga (Chiqish)</button>
+    </div>
+
+    <div id="student-ask" class="step hidden">
+      <p class="red-question">Birorta course ga qo'shilasizmi?</p>
+      <div class="btn-group">
+        <button type="button" class="yes-btn" id="student-yes">Ha</button>
+        <button type="button" class="no-btn" id="student-no">Yo'q</button>
+      </div>
+      <button type="button" class="back-btn" id="back-student-ask">← Bosh sahifaga</button>
+    </div>
+
+    <div id="student-info" class="step hidden">
+      <h3>Talaba ma'lumotlari</h3>
+      <div class="form-box" data-submit-btn="btn-student-info">
+        <label for="s-email">Email manzilingiz:</label>
+        <input type="email" id="s-email" placeholder="example@gmail.com">
+
+        <label for="s-name">Ismingiz:</label>
+        <input type="text" id="s-name" placeholder="Ismingizni kiriting">
+
+        <label for="s-course">Nechanchi kurs?</label>
+        <input type="text" id="s-course" placeholder="Masalan: 1-kurs, 2-kurs, 3-kurs">
+
+        <button type="button" class="primary-btn" id="btn-student-info">Davom etish</button>
+      </div>
+      <button type="button" class="back-btn" id="back-student-info">← Bosh sahifaga</button>
+    </div>
+
+    <div id="student-choice" class="step hidden">
+      <h3>Qaysi usulda qo'shilasiz?</h3>
+      <div class="box-group">
+        <div class="choice-box" id="btn-public-courses">
+          <h4>Kurslar katalogi</h4>
+          <p>Qidiruv, filter va ochiq kurslar</p>
+        </div>
+        <div class="choice-box" id="btn-id-input">
+          <h4>Sinf ID si</h4>
+          <p>Maxsus ID kod orqali kirish</p>
+        </div>
+      </div>
+      <button type="button" class="back-btn" id="back-student-choice">← Bosh sahifaga</button>
+    </div>
+
+    <div id="student-public-courses" class="step hidden">
+      <h3>Kurslar ro'yxati</h3>
+
+      <div class="form-box filter-box">
+        <input type="text" id="course-search" placeholder="Kurs nomi yoki o'qituvchi bo'yicha qidirish...">
+        <select id="course-level-filter">
+          <option value="all">Barcha darajalar</option>
+          <option value="Boshlang'ich">Boshlang'ich</option>
+          <option value="O'rta">O'rta</option>
+        </select>
+      </div>
+
+      <div id="my-enrollments-box">
+        <h4>Mening yozilgan kurslarim:</h4>
+        <ul id="my-enrollments-list"></ul>
+      </div>
+
+      <div class="course-list" id="catalog-list"></div>
+
+      <div id="course-detail-box" class="course-card hidden">
+        <h4 id="detail-title"></h4>
+        <p id="detail-meta"></p>
+        <p id="detail-desc"></p>
+        <button type="button" class="primary-btn" id="btn-enroll-selected">Kursga yozilish</button>
+      </div>
+
+      <button type="button" class="back-btn" id="back-student-courses">← Bosh sahifaga</button>
+    </div>
+
+    <div id="student-id-enter" class="step hidden">
+      <h3>Maxsus sinfga kirish</h3>
+      <div class="form-box" data-submit-btn="btn-join-id">
+        <input type="text" id="enter-class-id" placeholder="Sinf ID sini yozing">
+        <button type="button" class="primary-btn" id="btn-join-id">Sinfga kirish</button>
+      </div>
+      <button type="button" class="back-btn" id="back-student-id">← Bosh sahifaga</button>
+    </div>
+[02.12.2026 19:31] Gamer parrot: <div id="classroom-room" class="step hidden">
+      <div class="room-header">
+        <h3 id="room-title">Sinf xonasi</h3>
+        <p id="room-meta"></p>
+      </div>
+
+      <div id="teacher-upload-panel" class="form-box room-post-box hidden" data-submit-btn="btn-send-post">
+        <h4>Sinfga material, rasm yoki fayl joylash</h4>
+
+        <label for="post-title">Mavzu / Sarlavha:</label>
+        <input type="text" id="post-title" placeholder="Masalan: 1-dars taqdimoti yoki vazifa">
+
+        <label for="post-text">Izoh / Topshiriq / Havola:</label>
+        <textarea id="post-text" rows="3" placeholder="Dars matni, vazifa sharti yoki foydali ma'lumot yozing..."></textarea>
+
+        <label for="post-image">Rasm joylash:</label>
+        <input type="file" id="post-image" accept="image/*">
+
+        <label for="post-file">Fayl joylash (PDF, DOCX, PPTX, kod, ZIP va h.k.):</label>
+        <input type="file" id="post-file">
+
+        <button type="button" class="primary-btn" id="btn-send-post">Sinfga joylash</button>
+      </div>
+
+      <div id="room-feed-section">
+        <h4>Sinfda joylangan materiallar va fayllar:</h4>
+        <div id="room-feed-list"></div>
+      </div>
+
+      <button type="button" class="back-btn" id="back-from-room">← Sinfdan chiqish</button>
+    </div>
+
+  </div>
+
+  <script src="./db.js"></script>
+  <script src="./lib.js"></script>
+  <script src="./backend.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
